@@ -1,0 +1,355 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Outfit", sans-serif;
+}
+
+body,
+html {
+  height: 100dvh;
+  width: 100dvw;
+  background: #2c3e50;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+}
+
+.book-container {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.flip-book {
+  /* Let component control its fixed size */
+  width: auto !important;
+  height: auto !important;
+  max-width: calc(100vw - 16px) !important;
+  max-height: calc(100vh - 16px) !important;
+}
+
+/* Page Styles */
+.page {
+  background: #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  border: 1px solid #e5e7eb;
+  position: relative;
+  overflow: auto;
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #d1d5db;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 20px;
+  text-align: center;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* Cover Page Styles */
+.page.cover {
+  background: #1a202c;
+  color: white;
+  border: 3px solid #2d3748;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+/* removed gradient overlay for flat design */
+
+.cover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.cover-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: #f7fafc;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 0.5px;
+}
+
+.cover-subtitle {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+  opacity: 0.9;
+  color: #cbd5e0;
+}
+
+.cover-description {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  font-weight: 300;
+  opacity: 0.8;
+  margin-bottom: 2rem;
+  color: #a0aec0;
+}
+
+.cover-decoration {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.decoration-line {
+  width: 40px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 1px;
+}
+
+.decoration-circle {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* Typography */
+.page-title {
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.page-description {
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  text-align: left;
+  max-width: 100%;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.skill-tag {
+  background: #374151;
+  color: white;
+  padding: 0.4rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.skill-tag:hover {
+  background: #4b5563;
+}
+
+/* Tech Tags */
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  justify-content: center;
+  margin: 0.5rem 0;
+}
+
+.tech-tag {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 0.3rem 0.6rem;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+}
+
+/* Lists */
+.details-list,
+.project-features,
+.experience-list {
+  list-style: none;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.detail-item,
+.feature-item,
+.experience-item {
+  padding: 0.3rem 0;
+  font-size: 0.8rem;
+  color: #475569;
+  text-align: left;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.detail-item:last-child,
+.feature-item:last-child,
+.experience-item:last-child {
+  border-bottom: none;
+}
+
+/* Project Links */
+.project-links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  justify-content: center;
+}
+
+.project-link {
+  background: #374151;
+  color: white;
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.project-link:hover {
+  background: #4b5563;
+}
+
+/* Contact Info */
+.contact-info {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.contact-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-label {
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.8rem;
+}
+
+.contact-link {
+  color: #374151;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.contact-link:hover {
+  text-decoration: underline;
+}
+
+.social-links {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.social-link {
+  background: #f3f4f6;
+  color: #374151;
+  padding: 0.4rem 0.7rem;
+  border-radius: 15px;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border: 1px solid #d1d5db;
+  transition: background-color 0.2s ease;
+}
+
+.social-link:hover {
+  background: #e5e7eb;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .flip-book { max-width: 95vw !important; max-height: 90vh !important; }
+  
+  .page-content {
+    padding: 15px;
+  }
+  
+  .skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.4rem;
+  }
+  
+  .project-links {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  
+  .social-links {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .flip-book { max-width: 98vw !important; max-height: 95vh !important; }
+  
+  .page-content {
+    padding: 12px;
+  }
+  
+  .page-title {
+    font-size: clamp(1.2rem, 4vw, 1.5rem);
+  }
+  
+  .page-description {
+    font-size: clamp(0.75rem, 2vw, 0.85rem);
+  }
+}
